@@ -5,13 +5,12 @@ import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 const { cols, rows, cells, revealRank } = ditherPattern;
 const EASE = [0.16, 1, 0.3, 1];
 
-export function DitherMark({ variant = "intro", className = "", animate: shouldAnimate = true }) {
+export function DitherMark({ className = "", animate: shouldAnimate = true }) {
   const reduceMotion = usePrefersReducedMotion();
   const resolved = !shouldAnimate || reduceMotion;
-  const label = variant === "contact" ? "Pixelated coffee cup, signing off" : "Pixelated coffee cup";
 
   return (
-    <svg viewBox={`0 0 ${cols} ${rows}`} className={className} role="img" aria-label={label}>
+    <svg viewBox={`0 0 ${cols} ${rows}`} className={className} role="img" aria-label="Pixelated coffee cup">
       {cells.map((cell, i) => (
         <motion.rect
           key={i}

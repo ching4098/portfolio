@@ -3,7 +3,6 @@ import { motion, MotionConfig, AnimatePresence, useScroll, useTransform } from "
 import { Analytics } from "@vercel/analytics/react";
 import { Card, CardHeader, CardContent, CardFooter, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { DitherMark } from "@/components/dither-mark";
 import { ScrollProgressGauge } from "@/components/scroll-progress-gauge";
 import { BackgroundShapes, SteamShape } from "@/components/background-shapes";
 import { VerticalLabel } from "@/components/section-marks";

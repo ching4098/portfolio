@@ -26,7 +26,7 @@ export function ShotIntro({ onDone }) {
         className="absolute left-1/2 top-0 h-[44vh] w-[3px] -translate-x-1/2 bg-crema"
       />
       <div className="relative mt-[10vh]">
-        <DitherMark variant="intro" className="h-24 w-20 sm:h-32 sm:w-28" />
+        <DitherMark className="h-24 w-20 sm:h-32 sm:w-28" />
         <motion.div
           initial={{ scaleY: 0 }}
           animate={{ scaleY: 1 }}
