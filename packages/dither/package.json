@@ -1,0 +1,21 @@
+{
+  "name": "@ching4098/dither",
+  "version": "0.1.0",
+  "description": "Turn any shape into an ordered-dither pixel pattern, with React parts that reveal it, fill it on scroll and draw it as a live favicon.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./react": "./src/react.js"
+  },
+  "files": ["src"],
+  "sideEffects": false,
+  "scripts": { "test": "node --test" },
+  "peerDependencies": {
+    "framer-motion": ">=11",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "framer-motion": { "optional": true },
+    "react": { "optional": true }
+  }
+}

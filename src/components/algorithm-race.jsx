@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { generateMaze, randomOpenCellPair, mazeToWallGrid, cellPoint } from "@/lib/maze";
-import { bfs, dijkstra, astar } from "@/lib/pathfinding";
+import { generateMaze, randomOpenCellPair, mazeToWallGrid, cellPoint, bfs, dijkstra, astar } from "@ching4098/maze";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
 const COLS = 16;

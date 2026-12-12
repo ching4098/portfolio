@@ -3,7 +3,8 @@ import { motion, MotionConfig, AnimatePresence, useScroll, useTransform } from "
 import { Analytics } from "@vercel/analytics/react";
 import { Card, CardHeader, CardContent, CardFooter, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ScrollProgressGauge } from "@/components/scroll-progress-gauge";
+import { DitherGauge, useDitherFavicon } from "@ching4098/dither/react";
+import { cupPattern } from "@/lib/cup-pattern";
 import { BackgroundShapes, SteamShape } from "@/components/background-shapes";
 import { VerticalLabel } from "@/components/section-marks";
 import { PaperShowcase } from "@/components/paper-showcase";
@@ -12,7 +13,6 @@ import { GithubRepos } from "@/components/github-repos";
 import { Pill } from "@/components/pill";
 import { EASE, stagger, item } from "@/lib/motion";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { useDynamicFavicon } from "@/hooks/use-dynamic-favicon";
 import aboutPhoto from "@/assets/about-photo.png";
 import { Mail, Github, Linkedin, FileDown, School, BookOpen, Menu, X, ArrowUpRight } from "lucide-react";
 import resumePdf from "../public/Resume.pdf";
@@ -29,7 +29,7 @@ import {
 } from "@/components/brew/motion-layer";
 import { CoffeeToys } from "@/components/brew/coffee-cup";
 import { useExtraction } from "@/hooks/use-extraction";
-import { useSectionPager } from "@/hooks/use-section-pager";
+import { useSectionPager } from "@ching4098/section-pager";
 import { installAvoid } from "@/lib/avoid";
 
 const PAGER_IDS = ["home", "work", "what-i-do", "projects", "publication", "education", "skills", "about", "contact"];
@@ -302,7 +302,7 @@ function ExtractionCard({ job, idx }) {
 }
 
 export default function App() {
-  useDynamicFavicon();
+  useDitherFavicon(cupPattern, { filledColor: "#6B4228", emptyColor: "#C8955B" });
   const reduceMotion = usePrefersReducedMotion();
   const [active, setActive] = useState("home");
   const [pulse, setPulse] = useState(0);
@@ -413,7 +413,14 @@ export default function App() {
         <PourStream edge={activeGround.fg} />
         <LatteRipple />
         <SteamTrail />
-        <ScrollProgressGauge dark={activeGround.dark} />
+        <div className="fixed right-6 top-1/2 z-40 hidden w-11 -translate-y-1/2 sm:block" aria-hidden="true">
+          <DitherGauge
+            pattern={cupPattern}
+            className="w-full"
+            dimClassName={`${activeGround.dark ? "fill-steam/40" : "fill-mocha/35"} transition-colors duration-500`}
+            fillClassName={`${activeGround.dark ? "fill-milk" : "fill-espresso"} transition-colors duration-500`}
+          />
+        </div>
         <BackgroundShapes active={active} dark={activeGround.dark} />
         <CoffeeToys dark={activeGround.dark} />
 

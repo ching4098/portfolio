@@ -2,11 +2,12 @@
 // cups, the background shapes) that would sit on readable text glides to the nearest free spot,
 // and every doodle that would cover text is nudged, shrunk or hidden. Bodies the visitor is
 // dragging are left alone; a body they parked is only moved if text ended up under it.
+import { PAGER_LAND_EVENT, WIPE_ID } from "@ching4098/section-pager";
 import { capGap, world } from "@/lib/world";
 
 const CELL = 10;
 const PAD = 12;
-const SKIP = '[aria-hidden="true"],[data-toys],[data-doodle],header,script,style,.sr-only,#brew-wipe,svg';
+const SKIP = `[aria-hidden="true"],[data-toys],[data-doodle],header,script,style,.sr-only,#${WIPE_ID},svg`;
 
 // Text (line boxes) and controls inside the viewport, as inflated [l, t, r, b] rects.
 function collectText(pad = PAD) {
@@ -322,12 +323,12 @@ export function installAvoid() {
   };
   window.addEventListener("resize", onResize);
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("pager:land", onLand);
+  window.addEventListener(PAGER_LAND_EVENT, onLand);
   (document.fonts?.ready ?? Promise.resolve()).then(() => settleSoon([0, 600, 1800, 3500, 6000]));
   return () => {
     window.removeEventListener("resize", onResize);
     window.removeEventListener("scroll", onScroll);
-    window.removeEventListener("pager:land", onLand);
+    window.removeEventListener(PAGER_LAND_EVENT, onLand);
     timers.forEach(clearTimeout);
   };
 }

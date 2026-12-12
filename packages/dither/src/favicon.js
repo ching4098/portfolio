@@ -1,16 +1,17 @@
 import { useEffect, useRef } from "react";
 import { useScroll } from "framer-motion";
-import { ditherPattern } from "@/lib/dither-pattern";
 
-const { cols, rows, cells } = ditherPattern;
 const SIZE = 32;
 const THROTTLE_MS = 150;
 
-export function useDynamicFavicon() {
+// Redraws the tab icon as the page scrolls: rows above the scroll line in
+// filledColor, rows below in emptyColor.
+export function useDitherFavicon(pattern, { filledColor, emptyColor }) {
   const { scrollYProgress } = useScroll();
   const lastDraw = useRef(0);
 
   useEffect(() => {
+    const { cols, rows, cells } = pattern;
     const canvas = document.createElement("canvas");
     canvas.width = SIZE;
     canvas.height = SIZE;
@@ -26,7 +27,7 @@ export function useDynamicFavicon() {
       ctx.clearRect(0, 0, SIZE, SIZE);
       const fillLine = progress * rows;
       for (const cell of cells) {
-        ctx.fillStyle = cell.y >= fillLine ? "#C8955B" : "#6B4228";
+        ctx.fillStyle = cell.y >= fillLine ? emptyColor : filledColor;
         ctx.fillRect(cell.x * cellW, cell.y * cellH, Math.ceil(cellW), Math.ceil(cellH));
       }
       const newLink = document.createElement("link");
@@ -46,5 +47,5 @@ export function useDynamicFavicon() {
       draw(p);
     });
     return unsub;
-  }, [scrollYProgress]);
+  }, [pattern, filledColor, emptyColor, scrollYProgress]);
 }

@@ -1,0 +1,10 @@
+{
+  "name": "@ching4098/section-pager",
+  "version": "0.1.0",
+  "description": "React hook that moves one full-screen section per wheel gesture or key press, behind a wipe in the next section's colour.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src"],
+  "sideEffects": false,
+  "peerDependencies": { "react": ">=18" }
+}

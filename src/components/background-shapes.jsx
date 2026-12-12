@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue } from "framer-motion";
 import { world } from "@/lib/world";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { BAYER_4X4 } from "@/lib/dither-pattern";
+import { BAYER_4X4 } from "@ching4098/dither";
 import { useToyGestures, DRAG_FEEL } from "@/hooks/use-toy-gestures";
 import { settleSoon } from "@/lib/avoid";
 

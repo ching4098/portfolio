@@ -1,15 +1,18 @@
 import { useCallback, useEffect, useRef } from "react";
 
+export const PAGER_LAND_EVENT = "pager:land";
+export const WIPE_ID = "section-pager-wipe";
+
 const COVER_MS = 240;
 const REVEAL_MS = 320;
 const JAG = "polygon(0 4%, 8% 1%, 19% 5%, 31% 0, 44% 4%, 57% 1%, 70% 5%, 83% 0, 93% 3%, 100% 1%, 100% 100%, 0 100%)";
 const JAG_UP = "polygon(0 0, 100% 0, 100% 99%, 92% 96%, 81% 100%, 68% 95%, 55% 99%, 42% 96%, 29% 100%, 17% 95%, 7% 99%, 0 96%)";
 
 function getWipe() {
-  let el = document.getElementById("brew-wipe");
+  let el = document.getElementById(WIPE_ID);
   if (!el) {
     el = document.createElement("div");
-    el.id = "brew-wipe";
+    el.id = WIPE_ID;
     el.setAttribute("aria-hidden", "true");
     Object.assign(el.style, {
       position: "fixed",
@@ -25,7 +28,7 @@ function getWipe() {
 }
 
 // One wheel gesture, swipe or key press moves exactly one section. The move is a
-// milk wipe in the next section's colour: it covers the screen, the page jumps
+// wipe in the next section's background colour: it covers the screen, the page jumps
 // underneath while hidden, then the wipe pulls away. No half-scrolled frames.
 export function useSectionPager(ids, { reduceMotion } = {}) {
   const busy = useRef(false);
@@ -54,7 +57,7 @@ export function useSectionPager(ids, { reduceMotion } = {}) {
       busy.current = true;
       if (reduceMotion) {
         window.scrollTo(0, top);
-        window.dispatchEvent(new Event("pager:land"));
+        window.dispatchEvent(new Event(PAGER_LAND_EVENT));
         setTimeout(() => (busy.current = false), 100);
         return;
       }
@@ -71,7 +74,7 @@ export function useSectionPager(ids, { reduceMotion } = {}) {
       });
       cover.onfinish = () => {
         window.scrollTo(0, top);
-        window.dispatchEvent(new Event("pager:land"));
+        window.dispatchEvent(new Event(PAGER_LAND_EVENT));
         const reveal = wipe.animate([{ transform: "translateY(0)" }, { transform: end }], {
           duration: REVEAL_MS,
           easing: "cubic-bezier(0.2, 0.8, 0.3, 1)",
@@ -128,7 +131,7 @@ export function useSectionPager(ids, { reduceMotion } = {}) {
     };
 
     const onKey = (e) => {
-      // A focused toy (the cup) may have used the key already.
+      // A focused widget may have used the key already.
       if (e.defaultPrevented) return;
       const a = document.activeElement;
       if (a && (["INPUT", "TEXTAREA", "SELECT"].includes(a.tagName) || a.isContentEditable)) return;

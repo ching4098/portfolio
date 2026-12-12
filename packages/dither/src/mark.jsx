@@ -1,16 +1,14 @@
-import { motion } from "framer-motion";
-import { ditherPattern } from "@/lib/dither-pattern";
-import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
-const { cols, rows, cells, revealRank } = ditherPattern;
 const EASE = [0.16, 1, 0.3, 1];
 
-export function DitherMark({ className = "", animate: shouldAnimate = true }) {
-  const reduceMotion = usePrefersReducedMotion();
+export function DitherMark({ pattern, label, className = "", animate: shouldAnimate = true }) {
+  const reduceMotion = useReducedMotion() ?? false;
   const resolved = !shouldAnimate || reduceMotion;
+  const { cols, rows, cells, revealRank } = pattern;
 
   return (
-    <svg viewBox={`0 0 ${cols} ${rows}`} className={className} role="img" aria-label="Pixelated coffee cup">
+    <svg viewBox={`0 0 ${cols} ${rows}`} className={className} role="img" aria-label={label}>
       {cells.map((cell, i) => (
         <motion.rect
           key={i}
@@ -18,7 +16,7 @@ export function DitherMark({ className = "", animate: shouldAnimate = true }) {
           y={cell.y}
           width={1}
           height={1}
-          className="fill-current"
+          fill="currentColor"
           initial={resolved ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.4 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{

@@ -1,0 +1,10 @@
+{
+  "name": "@ching4098/maze",
+  "version": "0.1.0",
+  "description": "Random braided grid mazes and step-by-step BFS, Dijkstra and A* solvers for animating searches.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src"],
+  "sideEffects": false,
+  "scripts": { "test": "node --test" }
+}

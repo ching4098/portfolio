@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { DitherMark } from "@/components/dither-mark";
+import { DitherMark } from "@ching4098/dither/react";
+import { cupPattern } from "@/lib/cup-pattern";
 import { EASE } from "@/lib/motion";
 
 /* 01 · The shot pulls: one espresso stream drops into the cup, then the screen lifts away. */
@@ -26,7 +27,7 @@ export function ShotIntro({ onDone }) {
         className="absolute left-1/2 top-0 h-[44vh] w-[3px] -translate-x-1/2 bg-crema"
       />
       <div className="relative mt-[10vh]">
-        <DitherMark className="h-24 w-20 sm:h-32 sm:w-28" />
+        <DitherMark pattern={cupPattern} label="Pixelated coffee cup" className="h-24 w-20 sm:h-32 sm:w-28" />
         <motion.div
           initial={{ scaleY: 0 }}
           animate={{ scaleY: 1 }}

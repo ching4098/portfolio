@@ -9,9 +9,13 @@
     "prebuild": "node scripts/fetch-github-repos.mjs",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "npm test --workspaces --if-present"
   },
   "dependencies": {
+    "@ching4098/dither": "^0.1.0",
+    "@ching4098/maze": "^0.1.0",
+    "@ching4098/section-pager": "^0.1.0",
     "@radix-ui/react-slot": "^1.2.3",
     "@vercel/analytics": "^2.0.1",
     "class-variance-authority": "^0.7.1",
@@ -38,5 +42,8 @@
     "tailwindcss": "^4.1.13",
     "tailwindcss-animate": "^1.0.7",
     "vite": "^7.1.2"
-  }
+  },
+  "workspaces": [
+    "packages/*"
+  ]
 }
