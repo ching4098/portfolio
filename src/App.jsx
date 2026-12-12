@@ -15,7 +15,7 @@ import { EASE, stagger, item } from "@/lib/motion";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { useDynamicFavicon } from "@/hooks/use-dynamic-favicon";
 import aboutPhoto from "@/assets/about-photo.png";
-import { Mail, Github, Linkedin, FileDown, School, BookOpen, Menu, X } from "lucide-react";
+import { Mail, Github, Linkedin, FileDown, School, BookOpen, Menu, X, ArrowUpRight } from "lucide-react";
 import resumePdf from "../public/Resume.pdf";
 import { CoffeeRing, Tape, HandArrow, HandNote, SlantEdge, OutlineNumber, StepTag } from "@/components/brew/doodles";
 import { GROUNDS, SECTION_ORDER, groundOf, nextGroundOf, groundVars } from "@/lib/grounds";
@@ -120,10 +120,10 @@ const PROFILE = {
   projects: [
     {
       title: "adperf",
-      status: "In progress",
-      tech: ["Python", "DuckDB"],
+      link: "https://github.com/ching4098/ad-performance-analytics",
+      tech: ["Python", "DuckDB", "Rust", "Tauri"],
       blurb:
-        "For anyone who's ever reconciled two ad dashboards by hand and lost an afternoon. Python, DuckDB and millions of rows of public ad data. More soon.",
+        "Ad analytics that checks its own answers. Forecasts, segment comparisons and a scored brief from Google, Meta, TikTok or Amazon Ads exports, kept in DuckDB on your machine.",
     },
     {
       title: "Fraud Detection · Capital One Capstone",
@@ -661,7 +661,15 @@ export default function App() {
                   <Card className="relative overflow-hidden rounded-none">
                     <CardHeader className="pb-3">
                       <CardTitle className="flex flex-wrap items-center gap-2 text-xl leading-tight">
-                        {p.title}
+                        {p.link ? (
+                          <a className="draw-underline inline-flex items-center gap-1" href={p.link} target="_blank" rel="noreferrer">
+                            {p.title}
+                            <ArrowUpRight className="h-4 w-4" />
+                            <span className="sr-only"> (opens in new tab)</span>
+                          </a>
+                        ) : (
+                          p.title
+                        )}
                         {p.status && <span className="border border-border px-2 py-0.5 font-mono text-[10px] font-normal uppercase tracking-widest text-muted-foreground">{p.status}</span>}
                       </CardTitle>
                     </CardHeader>
